@@ -45,7 +45,7 @@ if not api_key:
 # os.environ["GROQ_API_KEY"] = api_key
 
 ## LLM model
-llm=ChatGroq(groq_api_key=api_key,model_name="openai/gpt-oss-120b",streaming=True)
+llm=ChatGroq(groq_api_key=api_key,model_name="openai/gpt-oss-120b",streaming=True,temperature=0.2)
 
 def normalize_mysql_host(mysql_host, mysql_port):
     mysql_host = mysql_host.strip()
@@ -89,8 +89,7 @@ agent=create_sql_agent(
     llm=llm,
     toolkit=toolkit,
     verbose=True,
-    temperature=0.2,
-    agent_type=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+    agent_type="tool-calling"
 )
 
 if "messages" not in st.session_state or st.sidebar.button("Clear message history"):
