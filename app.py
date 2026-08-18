@@ -45,7 +45,7 @@ if not api_key:
 # os.environ["GROQ_API_KEY"] = api_key
 
 ## LLM model
-llm=ChatGroq(groq_api_key=api_key,model_name="llama-3.3-70b-versatile",streaming=True)
+llm=ChatGroq(groq_api_key=api_key,model_name="openai/gpt-oss-120b",streaming=True)
 
 def normalize_mysql_host(mysql_host, mysql_port):
     mysql_host = mysql_host.strip()
